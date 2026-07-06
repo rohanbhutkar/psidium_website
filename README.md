@@ -1,4 +1,4 @@
-psidium bio — Static single-viewport site
+Psidium Bio — Patient-centric intelligence platform to redefine oncology trials
 
 To run locally:
 
