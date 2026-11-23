@@ -1,0 +1,70 @@
+name: Publish website to AWS
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - styles.css
+      - main.js
+      - psidium-mark.svg
+      - psidium-logo.png
+      - .github/workflows/deploy-aws.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: psidium-website-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AWS_REGION: us-east-2
+      WEBSITE_BUCKET: psidium-dora-edge-homepage-flxfgwhtiko2
+      DISTRIBUTION_ID: E2CMWUERKTSZQ8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::047492347168:role/psidium-website-github
+          aws-region: us-east-2
+      - name: Publish public assets, then the homepage
+        shell: bash
+        run: |
+          set -euo pipefail
+          # An explicit manifest keeps repository metadata and dependencies out of hosting.
+          for asset in styles.css main.js psidium-mark.svg psidium-logo.png; do
+            test -s "$asset"
+            aws s3 cp "$asset" "s3://$WEBSITE_BUCKET/$asset" --sse AES256 --cache-control 'public,max-age=300' --only-show-errors
+          done
+          test -s index.html
+          aws s3 cp index.html "s3://$WEBSITE_BUCKET/index.html" --sse AES256 --content-type 'text/html; charset=utf-8' --cache-control 'public,max-age=60' --only-show-errors
+      - name: Refresh cached homepage and assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          invalidation_id=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths / /index.html /styles.css /main.js /psidium-mark.svg /psidium-logo.png --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$invalidation_id"
+      - name: Verify published wording
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 5 --retry-all-errors https://d2rilh36r25m06.cloudfront.net/ -o /tmp/published.html
+          python - <<'PYVERIFY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          class Byline(HTMLParser):
+              def __init__(self): super().__init__(); self.active=False; self.text=''
+              def handle_starttag(self, tag, attrs):
+                  if tag=='p' and 'byline' in dict(attrs).get('class','').split(): self.active=True
+              def handle_data(self, text):
+                  if self.active: self.text+=text
+              def handle_endtag(self, tag):
+                  if tag=='p': self.active=False
+          local,remote=Byline(),Byline()
+          local.feed(Path('index.html').read_text());remote.feed(Path('/tmp/published.html').read_text())
+          assert local.text and local.text==remote.text, 'Published homepage does not match repository wording'
+          print('Published homepage wording verified')
+          PYVERIFY
