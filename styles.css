@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Inter:ital,wght@0,300;0,400;1,300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Inter:ital,wght@0,300;0,400;0,600;1,300&display=swap');
 
 :root{
   --bg-1:#12060a;
@@ -12,15 +12,18 @@
 }
 
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{margin:0}
 body{
   font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   background:var(--bg-1);
   color:var(--highlight);
-  overflow:hidden;
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  grid-template-rows:minmax(5rem,1fr) auto minmax(5rem,1fr);
 }
 canvas#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
-#content{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;pointer-events:none}
+#content{position:relative;grid-row:2;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;pointer-events:none}
 .brand-lockup{display:flex;align-items:center;justify-content:center;gap:1.4rem;max-width:100%;filter:drop-shadow(0 0 22px rgba(216,182,111,0.22));pointer-events:auto}
 .logo-mark{width:8.25rem;height:auto;flex:0 0 auto}
 .wordmark{display:flex;flex-direction:column;align-items:flex-start;margin:0;color:var(--brand-gold);font-family:Cinzel, Garamond, Georgia, serif;font-size:5.1rem;font-weight:500;line-height:0.82;letter-spacing:0;text-align:left}
@@ -28,7 +31,92 @@ canvas#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
 .contact{max-width:100%;margin-top:1.45rem;font-size:0.98rem;color:var(--accent-3);text-decoration:none;filter:brightness(1);pointer-events:auto;overflow-wrap:anywhere}
 .contact:hover{filter:brightness(1.15)}
 
-/* Ensure single-viewport look */
+/* Keep the wordmark centered while leaving room for the footer on short screens. */
+footer{
+  position:relative;
+  grid-row:3;
+  place-self:end center;
+  padding-bottom:max(1.75rem,env(safe-area-inset-bottom));
+}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--highlight);outline-offset:4px}
+.hiring,.apply{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.75rem;
+  min-height:44px;
+  padding:.65rem 1.25rem;
+  border-radius:2rem;
+  font-size:.95rem;
+  text-decoration:none;
+}
+.hiring{
+  background:rgba(18,6,10,.38);
+  color:var(--highlight);
+  border:1px solid rgba(216,182,111,.72);
+}
+.hiring svg,.role-brand,.terms{color:var(--brand-gold)}
+.hiring:hover{background:var(--bg-1);border-color:var(--brand-gold)}
+body:has(dialog[open]){overflow:hidden}
+#opening{
+  --inset:clamp(1.15rem,4vw,2.5rem);
+  width:min(46rem,calc(100% - 2rem));
+  max-height:min(58rem,calc(100dvh - 2rem));
+  padding:0;
+  color:var(--highlight);
+  background:linear-gradient(145deg,#351417,#1c0c10);
+  border:1px solid rgba(216,182,111,.45);
+  border-radius:1rem;
+  box-shadow:0 1rem 5rem #0006;
+  overscroll-behavior:contain;
+  scrollbar-color:var(--brand-gold) transparent;
+}
+#opening[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#opening::backdrop{background:rgba(18,6,10,.72);backdrop-filter:blur(6px)}
+.role-header{display:flex;align-items:center;justify-content:space-between;padding:.5rem .85rem .5rem var(--inset);border-bottom:1px solid #d8b66f40}
+.role{
+  padding:1.5rem var(--inset) 2rem;
+  line-height:1.6;
+  overflow:auto;
+  overflow-wrap:anywhere;
+  scrollbar-width:thin;
+}
+.role:focus-visible{outline-offset:-3px}
+.close{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  background:transparent;
+  color:inherit;
+  border:0;
+  border-radius:50%;
+}
+.close:hover{background:#ffffff12}
+.role-brand{display:flex;gap:.7rem;align-items:center;font:500 1rem Cinzel,Georgia,serif;letter-spacing:.06em}
+.role h2{margin:0 0 .6rem;font:400 clamp(1.75rem,5vw,2.4rem)/1.12 Georgia,serif;text-wrap:balance}
+.role p{margin:.85rem 0 0}
+.role strong{font-weight:600}
+.role .terms{margin:0;font-size:.9rem}
+.role .pitch{margin:1.25rem 0;font:400 1.25rem/1.4 Georgia,serif;text-wrap:pretty;color:var(--brand-gold)}
+.role ul{padding-left:1.2rem;margin:.75rem 0}
+.role li + li{margin-top:.65rem}
+.role li::marker{color:var(--brand-gold)}
+.role h3{margin:1.25rem 0 0;border-top:1px solid #d8b66f50;padding-top:1.1rem;font:400 1.35rem Georgia,serif}
+.role h3 + p{margin-top:.4rem}
+.application{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;padding:1rem var(--inset);border-top:1px solid #d8b66f50;font-size:.88rem;color:var(--accent-2);overflow-wrap:anywhere}
+.apply{background:var(--brand-gold);color:var(--bg-1);font-weight:600}
+.apply:hover{background:var(--highlight)}
+@media (max-width:480px){
+  .application{flex-direction:column;padding-block:.75rem}
+  .apply{width:100%}
+}
+@media (max-height:520px){
+  body{grid-template-rows:0 1fr auto}
+  footer{padding-bottom:max(.75rem,env(safe-area-inset-bottom))}
+}
+
 @media (max-width:760px){
   #content{padding:1.5rem}
   .brand-lockup{gap:0.9rem}

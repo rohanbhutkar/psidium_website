@@ -1,3 +1,12 @@
+const opening = document.getElementById('opening');
+document.querySelector('.hiring')?.addEventListener('click', () => {
+  opening.showModal();
+  opening.querySelector('.role').scrollTop = 0;
+});
+opening?.addEventListener('click', event => {
+  if (event.target === opening) opening.close();
+});
+
 const canvas = document.getElementById('bg');
 const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
 if(!gl){

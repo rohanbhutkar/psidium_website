@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Psidium Bio — Patient-centric intelligence platform to redefine oncology trials</title>
   <link rel="icon" href="psidium-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=hiring">
 </head>
 <body>
   <canvas id="bg"></canvas>
@@ -20,6 +20,63 @@
     <p class="byline">The decision framework connecting evidence, and assumptions from product and evidence strategy to clinical development, regulatory strategy, and launch</p>
     <a class="contact" href="mailto:contact@psidiumbio.com">contact@psidiumbio.com</a>
   </main>
-  <script src="main.js" type="module"></script>
+  <footer>
+    <button class="hiring" type="button" aria-haspopup="dialog" aria-controls="opening">
+      We’re hiring
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 13 13 3M4 3h9v9"/>
+      </svg>
+    </button>
+  </footer>
+  <dialog id="opening" aria-labelledby="role-title">
+    <header class="role-header">
+      <div class="role-brand"><img src="psidium-mark.svg" alt="" width="24" height="24">Psidium Bio</div>
+      <form method="dialog">
+        <button class="close" aria-label="Close job opening" autofocus>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 4l12 12M4 16 16 4"/>
+          </svg>
+        </button>
+      </form>
+    </header>
+    <article class="role" tabindex="0" aria-labelledby="role-title">
+      <h2 id="role-title">Head of Engineering at Psidium Bio</h2>
+      <p class="terms"><strong>Full-time | NYC preferred, remote flexible</strong></p>
+
+      <h3>Our mission</h3>
+      <p>We started Psidium Bio because we believe the world is leaving an enormous amount of therapeutic potential unrealized. A promising medicine can fail because the wrong indication was pursued, the wrong patients were enrolled or the wrong study was designed.</p>
+      <p class="pitch"><strong>Our ambition is to build the intelligence infrastructure through which every major drug development decision is made.</strong></p>
+      <p>We’re building AI systems capable of reasoning across scientific, clinical, regulatory and commercial evidence to determine how to get the most out of every drug. Pharmaceutical companies should be able to simulate, evaluate and optimize strategies before committing years of time and billions of dollars.</p>
+      <p>We’re already working with multiple pharmaceutical companies to make this a reality.</p>
+
+      <h3>About the role</h3>
+      <p>As our Head of Engineering, you’ll work directly with the founders to translate this ambition into a global, enterprise-grade AI platform. You’ll own engineering execution, shape our technical architecture and assemble the team that will build the company alongside us.</p>
+
+      <h3>What you’ll own</h3>
+      <ul>
+        <li><strong>Core platform.</strong> Build and scale the enterprise product powering drug development decisions.</li>
+        <li><strong>AI infrastructure.</strong> Architect production systems supporting autonomous agents, statistical simulations and proprietary predictive models.</li>
+        <li><strong>Enterprise infrastructure.</strong> Own deployment, security, reliability and performance across complex pharmaceutical environments.</li>
+        <li><strong>Engineering organization.</strong> Recruit and lead an exceptional engineering team.</li>
+      </ul>
+
+      <h3>You’ll be a great fit if</h3>
+      <ul>
+        <li>You’ve been an early engineer or technical leader at a high-growth AI or enterprise software company.</li>
+        <li>You’ve personally architected, built and scaled complex production systems.</li>
+        <li>You have exceptional technical judgment, strong product instincts and a network of outstanding engineers.</li>
+        <li>You operate with ambition, urgency and independence.</li>
+      </ul>
+      <p><strong>Our stack:</strong> Next.js, Python, FastAPI, AWS, PostgreSQL and LangGraph.</p>
+
+      <h3>Tell us what you’ve built</h3>
+      <p>Send your resume or LinkedIn profile. Pick one enterprise product you helped scale. What did you build, and what improved?</p>
+    </article>
+    <div class="application">
+      <a class="apply" href="mailto:contact@psidiumbio.com?subject=Head%20of%20Engineering%20Application">Apply by email <span aria-hidden="true">→</span></a>
+      <span>contact@psidiumbio.com</span>
+    </div>
+  </dialog>
+  <script src="main.js?v=hiring" type="module"></script>
 </body>
 </html>
